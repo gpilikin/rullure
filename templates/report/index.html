@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-view="{{default_view}}" data-theme={{theme}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  {{style}}
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">TL</span>
+      <div>
+        <h1>{{title}}</h1>
+        <p id="runMeta"></p>
+      </div>
+    </div>
+    <nav class="view-switch" aria-label="Report views">
+      <button data-view-button="failures" type="button">Failures</button>
+      <button data-view-button="overview" type="button">Overview</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="reportTitle">
+      <div>
+        <p class="eyebrow">Static test report</p>
+        <h2 id="reportTitle">{{title}}</h2>
+      </div>
+      <div class="health" id="health"></div>
+    </section>
+
+    <section class="summary" id="summary" aria-label="Run summary"></section>
+
+    <section class="controls" aria-label="Report filters">
+      <label class="search-field">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="Tests, errors, labels, parameters">
+      </label>
+      <label>
+        <span>Status</span>
+        <select id="statusFilter"><option value="">All statuses</option></select>
+      </label>
+      <label>
+        <span>Suite</span>
+        <select id="suiteFilter"><option value="">All suites</option></select>
+      </label>
+      <label>
+        <span>Group</span>
+        <select id="groupFilter"><option value="">All failure groups</option></select>
+      </label>
+      <label>
+        <span>Sort</span>
+        <select id="sortBy">
+          <option value="status">Status</option>
+          <option value="duration">Duration</option>
+          <option value="name">Name</option>
+          <option value="suite">Suite</option>
+          <option value="start">Start time</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="view" id="failureView">
+      <div class="section-heading"><h2>Needs Attention</h2><span id="attentionCount"></span></div>
+      <div id="needsAttention"></div>
+      <div class="section-heading"><h2>Grouped Failures</h2><span id="groupCount"></span></div>
+      <div id="failureGroups"></div>
+      <div class="split">
+        <section>
+          <div class="section-heading"><h2>Failed Tests</h2></div>
+          <div id="failedTests"></div>
+        </section>
+        <section>
+          <div class="section-heading"><h2>Broken Tests</h2></div>
+          <div id="brokenTests"></div>
+        </section>
+      </div>
+      <div class="split">
+        <section>
+          <div class="section-heading"><h2>Fixture Failures</h2></div>
+          <div id="fixtureFailures"></div>
+        </section>
+        <section>
+          <div class="section-heading"><h2>Slow Failed Tests</h2></div>
+          <div id="slowFailedTests"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="overviewView">
+      <div class="section-heading"><h2>Suites</h2></div>
+      <div id="suites"></div>
+      <div class="section-heading"><h2>Tests</h2></div>
+      <div id="allTests"></div>
+      <div class="section-heading"><h2>Attachments</h2></div>
+      <div id="attachments"></div>
+      <div class="section-heading"><h2>Environment</h2></div>
+      <div class="empty">Environment metadata is not present in this report.</div>
+    </section>
+  </main>
+
+  {{payload_script}}
+</body>
+</html>

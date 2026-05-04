@@ -20,7 +20,7 @@ This repository contains the first MVP implementation:
 - normalized test, fixture, step, label, parameter, and attachment data
 - failure-first and overview report modes
 - grouped failures
-- static HTML/CSS/JS report
+- template-backed static HTML/CSS/JS report
 - copied attachments
 - JSON data exports
 - optional Markdown and JSON summaries
