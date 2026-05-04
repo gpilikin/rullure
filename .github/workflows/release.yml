@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+      - "[0-9]*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag to build, for example 0.1.0 or v0.1.0"
+        required: true
 
 permissions:
   contents: write
@@ -11,6 +17,7 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   BIN_NAME: testlens
+  RELEASE_TAG: ${{ github.event.inputs.tag_name || github.ref_name }}
 
 jobs:
   build:
@@ -30,6 +37,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RELEASE_TAG }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
@@ -48,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
+          version="${RELEASE_TAG#v}"
           dist="dist/${BIN_NAME}-${version}-${{ matrix.target }}"
           mkdir -p "$dist"
 
@@ -61,7 +70,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.BIN_NAME }}-${{ github.ref_name }}-${{ matrix.target }}
+          name: ${{ env.BIN_NAME }}-${{ env.RELEASE_TAG }}-${{ matrix.target }}
           path: dist/*.tar.gz
           if-no-files-found: error
 
@@ -80,5 +89,6 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.RELEASE_TAG }}
           files: dist/*.tar.gz
           generate_release_notes: true
