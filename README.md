@@ -103,7 +103,7 @@ cargo test
 
 ## Contact
 
-Gleb Pilikin — [tawerka282322@gmail.com](mailto:tawerka282322@gmail.com) · [github.com/gpilikin](https://github.com/gpilikin)
+Gleb Pilikin — [github.com/gpilikin](https://github.com/gpilikin)
 
 ---
 
