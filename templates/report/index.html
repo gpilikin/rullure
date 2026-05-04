@@ -10,10 +10,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">TL</span>
-      <div>
-        <h1>{{title}}</h1>
-        <p id="runMeta"></p>
-      </div>
+      <h1>{{title}}</h1>
     </div>
     <nav class="view-switch" aria-label="Report views">
       <button data-view-button="failures" type="button">Failures</button>
@@ -21,15 +18,10 @@
     </nav>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="reportTitle">
-      <div>
-        <p class="eyebrow">Static test report</p>
-        <h2 id="reportTitle">{{title}}</h2>
-      </div>
-      <div class="health" id="health"></div>
-    </section>
+  <div id="health" class="health-rail" role="presentation" aria-hidden="true"></div>
 
+  <main>
+    <p id="runMeta"></p>
     <section class="summary" id="summary" aria-label="Run summary"></section>
 
     <section class="controls" aria-label="Report filters">

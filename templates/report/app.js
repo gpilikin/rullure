@@ -98,17 +98,30 @@ function render() {
 }
 
 function renderSummary() {
-  const summary = state.data.summary;
-  const passRate = summary.pass_rate * 100;
-  $("runMeta").textContent = `${summary.total} tests, ${fmtMs(summary.duration_ms)}, ${passRate.toFixed(1)}% pass rate`;
-  $("health").innerHTML = `<strong>${passRate.toFixed(1)}%</strong><span>pass rate</span><div class="health-bar"><div style="width:${passRate}%"></div></div>`;
+  const s = state.data.summary;
+  const passRate = s.pass_rate * 100;
+  const total = s.total || 1;
+
+  $("runMeta").textContent = `${s.total} tests · ${fmtMs(s.duration_ms)} · ${passRate.toFixed(1)}% passing`;
+
+  const segments = [
+    { cls: "passed",  n: s.passed },
+    { cls: "failed",  n: s.failed },
+    { cls: "broken",  n: s.broken },
+    { cls: "skipped", n: (s.skipped || 0) + (s.unknown || 0) },
+  ].filter(seg => seg.n > 0);
+
+  $("health").innerHTML = segments
+    .map(seg => `<div class="hb-seg ${seg.cls}" style="width:${(seg.n / total * 100).toFixed(2)}%"></div>`)
+    .join("");
+
   $("summary").innerHTML = [
-    ["Total", summary.total, ""],
-    ["Passed", summary.passed, "passed"],
-    ["Failed", summary.failed, "failed"],
-    ["Broken", summary.broken, "broken"],
-    ["Skipped", summary.skipped, "skipped"],
-    ["Duration", fmtMs(summary.duration_ms), ""],
+    ["Total",    s.total,              ""],
+    ["Passed",   s.passed,             s.passed  > 0 ? "passed"  : ""],
+    ["Failed",   s.failed,             s.failed  > 0 ? "failed"  : ""],
+    ["Broken",   s.broken,             s.broken  > 0 ? "broken"  : ""],
+    ["Skipped",  s.skipped,            ""],
+    ["Duration", fmtMs(s.duration_ms), ""],
   ].map(([label, value, status]) => `<div class="metric ${status}"><span>${label}</span><strong>${value}</strong></div>`).join("");
 }
 
@@ -167,7 +180,7 @@ function testCard(test) {
   const id = test.nodeid || test.full_name || test.name;
   const message = test.status_details?.message || "";
   const trace = test.status_details?.trace || "";
-  return `<article class="test">
+  return `<article class="test ${test.status}">
     <header>
       <div>
         <div class="name">${esc(test.name)}</div>
@@ -194,11 +207,11 @@ function renderGroups() {
 }
 
 function groupCard(group) {
-  return `<article class="group">
+  return `<article class="group ${group.status}">
     <header>
       <div>
         <div class="name">${esc(group.title)}</div>
-        <div class="meta">${group.count} tests · ${esc(group.affected_suites.join(", ") || "Unassigned")}</div>
+        <div class="meta">${group.count} test${group.count !== 1 ? "s" : ""} · ${esc(group.affected_suites.join(", ") || "Unassigned")}</div>
       </div>
       <span class="status ${group.status}">${group.status}</span>
     </header>
@@ -208,7 +221,7 @@ function groupCard(group) {
 
 function renderSuites() {
   $("suites").innerHTML = state.data.suites.length
-    ? `<div class="list">${state.data.suites.map(suite => `<div class="suite"><strong>${esc(suite.name)}</strong><span class="meta">${suite.total} tests · ${suite.failed} failed · ${suite.broken} broken · ${fmtMs(suite.duration_ms)}</span></div>`).join("")}</div>`
+    ? `<div class="list">${state.data.suites.map(suite => `<div class="suite"><strong class="name">${esc(suite.name)}</strong><span class="meta">${suite.total} tests · ${suite.failed} failed · ${suite.broken} broken · ${fmtMs(suite.duration_ms)}</span></div>`).join("")}</div>`
     : `<div class="empty">No suites.</div>`;
 }
 
