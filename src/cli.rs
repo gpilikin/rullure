@@ -6,7 +6,7 @@ use clap::{Parser, Subcommand, ValueEnum};
 use crate::generate::{GenerateOptions, generate_report};
 
 #[derive(Debug, Parser)]
-#[command(name = "testlens")]
+#[command(name = "rullure")]
 #[command(about = "Generate fast static reports from allure-results")]
 pub struct Cli {
     #[command(subcommand)]
@@ -45,7 +45,7 @@ struct GenerateArgs {
     #[arg(long)]
     single_file: bool,
 
-    #[arg(long, default_value = "TestLens Report")]
+    #[arg(long, default_value = "rullure Report")]
     title: String,
 
     #[arg(long, value_enum, default_value_t = ThemeArg::Auto)]

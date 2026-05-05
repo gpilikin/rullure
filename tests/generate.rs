@@ -47,7 +47,7 @@ fn generate_writes_static_report_from_allure_results() {
     )
     .expect("container");
 
-    let output = Command::new(env!("CARGO_BIN_EXE_testlens"))
+    let output = Command::new(env!("CARGO_BIN_EXE_rullure"))
         .args([
             "generate",
             results.to_str().expect("results path"),

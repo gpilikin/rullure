@@ -1,8 +1,8 @@
-# TestLens
+# rullure
 
-Fast, lightweight report generator for `allure-results`. Built for the workflow that matters first — see what failed, understand why, move on.
+Fast, lightweight Rust report generator for `allure-results`. Built for the workflow that matters first — see what failed, understand why, move on.
 
-![TestLens Report](docs/screenshot.png)
+![rullure Report](docs/screenshot.png)
 
 ---
 
@@ -27,43 +27,44 @@ cd testlens
 cargo build --release
 ```
 
-The binary will be at `target/release/testlens`.
+This is a Rust project built with Cargo. The binary will be at `target/release/rullure`.
 
 ## Quick Start
 
 ```bash
-testlens generate ./allure-results -o ./report
+rullure generate ./allure-results -o ./report
 open ./report/index.html
 ```
 
 For CI — single file with no server needed:
 
 ```bash
-testlens generate ./allure-results -o ./report.html --single-file
+rullure generate ./allure-results -o ./report.html --single-file
 ```
 
 ## Usage
 
 ```
-testlens generate [OPTIONS] <RESULTS_DIR> -o <OUTPUT>
+rullure generate [OPTIONS] <RESULTS_DIR> -o <OUTPUT>
 ```
 
-| Option | Description |
-|--------|-------------|
+| Option                            | Description                                        |
+| --------------------------------- | -------------------------------------------------- |
 | `--view failures\|overview\|auto` | Initial view. `auto` picks failures when any exist |
-| `--single-file` | Output one standalone HTML file |
-| `--title "My Report"` | Report title |
-| `--theme light\|dark\|auto` | Color theme |
-| `--no-passed-attachments` | Skip attachments from passing tests |
-| `--only-failures` | Include only failed/broken tests in data |
-| `--summary-json ./summary.json` | Export run summary as JSON |
-| `--summary-md ./summary.md` | Export Markdown summary for CI logs or PR comments |
+| `--single-file`                   | Output one standalone HTML file                    |
+| `--title "My Report"`             | Report title                                       |
+| `--theme light\|dark\|auto`       | Color theme                                        |
+| `--no-passed-attachments`         | Skip attachments from passing tests                |
+| `--only-failures`                 | Include only failed/broken tests in data           |
+| `--summary-json ./summary.json`   | Export run summary as JSON                         |
+| `--summary-md ./summary.md`       | Export Markdown summary for CI logs or PR comments |
 
 ### Examples
 
 CI report with Markdown summary:
+
 ```bash
-testlens generate ./allure-results \
+rullure generate ./allure-results \
   -o ./report \
   --view failures \
   --title "CI · $(git rev-parse --short HEAD)" \
@@ -71,8 +72,9 @@ testlens generate ./allure-results \
 ```
 
 Compact report without passed-test attachments:
+
 ```bash
-testlens generate ./allure-results -o ./report --no-passed-attachments
+rullure generate ./allure-results -o ./report --no-passed-attachments
 ```
 
 ## Output Structure
@@ -99,7 +101,6 @@ cargo check
 cargo clippy --all-targets -- -D warnings
 cargo test
 ```
-
 
 ## Contact
 
