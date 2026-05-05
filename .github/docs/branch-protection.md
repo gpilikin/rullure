@@ -8,7 +8,7 @@ Apply it from an account with repository admin permissions:
 gh api \
   --method POST \
   -H "Accept: application/vnd.github+json" \
-  /repos/gpilikin/TestLens/rulesets \
+  /repos/gpilikin/rullure/rulesets \
   --input .github/rulesets/protected-branches.json
 ```
 

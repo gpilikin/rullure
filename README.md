@@ -22,8 +22,8 @@ Fast, lightweight Rust report generator for `allure-results`. Built for the work
 ## Installation
 
 ```bash
-git clone https://github.com/gpilikin/testlens
-cd testlens
+git clone https://github.com/gpilikin/rullure
+cd rullure
 cargo build --release
 ```
 

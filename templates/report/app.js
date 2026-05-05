@@ -28,7 +28,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 const escAttr = value => esc(value).replaceAll("\n", " ");
 
 async function load() {
-  state.data = window.__TESTLENS_DATA__ || {};
+  state.data = window.__RULLURE_DATA__ || {};
   if (!state.data.tests) {
     const [summary, tests, failures, suites, attachments] = await Promise.all(
       ["summary", "tests", "failures", "suites", "attachments"]

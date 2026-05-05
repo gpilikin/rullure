@@ -63,7 +63,7 @@ pub fn render_index_html(data: &ReportData, single_file: bool, payload: Option<&
     let theme = serde_json::to_string(&data.theme).unwrap_or_else(|_| "\"auto\"".to_string());
     let payload_script = if single_file {
         format!(
-            "<script>window.__TESTLENS_DATA__ = {};</script><script>{}</script>",
+            "<script>window.__RULLURE_DATA__ = {};</script><script>{}</script>",
             escape_script_json(payload.unwrap_or("{}")),
             render_script_js()
         )
