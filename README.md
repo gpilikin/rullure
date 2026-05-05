@@ -11,6 +11,7 @@ Fast, lightweight Rust report generator for `allure-results`. Built for the work
 - **Failure-first view** — failed and broken tests surface immediately, grouped by error signature
 - **Overview view** — suite health, full test list, attachments
 - **Single-file mode** — one self-contained HTML file, no server required
+- **Watch mode** — keep a process running and regenerate the report when new results appear
 - **Tiny footprint** — no JS framework, no external dependencies in the output
 - **CI-friendly** — optional Markdown and JSON summaries for PR comments and pipelines
 
@@ -42,10 +43,17 @@ For CI — single file with no server needed:
 rullure generate ./allure-results -o ./report.html --single-file
 ```
 
+For local runs that keep producing new results:
+
+```bash
+rullure watch ./allure-results -o ./report
+```
+
 ## Usage
 
 ```
 rullure generate [OPTIONS] <RESULTS_DIR> -o <OUTPUT>
+rullure watch [OPTIONS] <RESULTS_DIR> -o <OUTPUT>
 ```
 
 | Option                            | Description                                        |
@@ -58,6 +66,14 @@ rullure generate [OPTIONS] <RESULTS_DIR> -o <OUTPUT>
 | `--only-failures`                 | Include only failed/broken tests in data           |
 | `--summary-json ./summary.json`   | Export run summary as JSON                         |
 | `--summary-md ./summary.md`       | Export Markdown summary for CI logs or PR comments |
+
+Watch-only options:
+
+| Option                   | Description                                                            |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `--debounce-ms 1500`     | Wait for a short quiet period before rebuilding                        |
+| `--max-wait-ms 5000`     | Force a rebuild even if changes keep arriving continuously             |
+| `--skip-initial`         | Start watching without generating the initial report from current data |
 
 ### Examples
 
@@ -75,6 +91,15 @@ Compact report without passed-test attachments:
 
 ```bash
 rullure generate ./allure-results -o ./report --no-passed-attachments
+```
+
+Continuously refresh the same report while tests write into `allure-results`:
+
+```bash
+rullure watch ./allure-results \
+  -o ./report \
+  --debounce-ms 1500 \
+  --max-wait-ms 5000
 ```
 
 ## Output Structure

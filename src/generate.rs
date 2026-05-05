@@ -7,7 +7,7 @@ use crate::model::{ReportData, ReportView, TestStatus, Theme, build_suites, summ
 use crate::parser::parse_results;
 use crate::report::{build_failure_groups, render_index_html, render_script_js, render_style_css};
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct GenerateOptions {
     pub results_dir: PathBuf,
     pub output: PathBuf,
